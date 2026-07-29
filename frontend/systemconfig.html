@@ -105,7 +105,7 @@
 
     <div class="flex flex-1 overflow-hidden">
       <!-- Sidebar -->
-      <aside id="appSidebar" class="hidden lg:flex w-72 flex-col border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark p-4 overflow-y-auto">
+      <aside id="appSidebar" class="hidden lg:flex w-80 transition-all duration-300 flex-col border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark p-4 overflow-y-auto">
         <nav class="space-y-1">
           <p class="px-3 text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2">General</p>
 
@@ -206,57 +206,60 @@
             </a>
           </div>
 
-          <div class="pt-4 pb-2">
-            <p class="px-3 text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2">Systems</p>
+            <div class="pt-4 pb-2">
+    <p class="px-3 text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2">Systems Admin</p>
 
-            <a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors" href="reports.html">
-              <span class="material-symbols-outlined text-xl">analytics</span>
-              <span class="text-sm">Reports</span>
-            </a>
+    <a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors" href="reports.html">
+      <span class="material-symbols-outlined text-xl">analytics</span>
+      <span class="text-sm">Reports</span>
+    </a>
 
-            <a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors" href="borrowingpolicies.html">
-              <span class="material-symbols-outlined text-xl">policy</span>
-              <span class="text-sm">Borrowing Policies</span>
-            </a>
+    <a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors" href="rolemanagement.html">
+      <span class="material-symbols-outlined text-xl">admin_panel_settings</span>
+      <span class="text-sm">Role Management</span>
+    </a>
 
-            <!-- System Settings -->
-            <button
-              class="menu-toggle mt-1 w-full flex items-center justify-between px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors"
-              type="button"
-              data-target="systemSettingsMenu"
-              aria-expanded="true"
-            >
-              <div class="flex items-center gap-3">
-                <span class="material-symbols-outlined text-xl">settings</span>
-                <span class="text-sm">System Settings</span>
-              </div>
-              <span class="material-symbols-outlined text-sm menu-arrow">expand_less</span>
-            </button>
+    <a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors" href="borrowingpolicies.html">
+      <span class="material-symbols-outlined text-xl">policy</span>
+      <span class="text-sm">Borrowing Policies</span>
+    </a>
 
-            <div id="systemSettingsMenu" class="ml-5 mt-1 space-y-1 border-l border-slate-200 dark:border-slate-700 pl-4">
-              <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="rolemanagement.html">
-                <span class="material-symbols-outlined text-lg">admin_panel_settings</span>
-                <span>Role Management</span>
-              </a>
-              <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="auditlogs.html">
-                <span class="material-symbols-outlined text-lg">receipt_long</span>
-                <span>Audit Logs</span>
-              </a>
-              <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="coursemanagement.html">
-                <span class="material-symbols-outlined text-lg">school</span>
-                <span>Academic Structure</span>
-              </a>
-              <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="employeesetup.html">
-                <span class="material-symbols-outlined text-lg">business_center</span>
-                <span>Employee Structure</span>
-              </a>
-              <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm bg-primary text-white font-semibold" href="systemconfig.html">
-                <span class="material-symbols-outlined text-lg">tune</span>
-                <span>System Configuration</span>
-              </a>
-            </div>
-          </div>
-        </nav>
+    <a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors" href="auditlogs.html">
+      <span class="material-symbols-outlined text-xl">receipt_long</span>
+      <span class="text-sm">Audit Logs</span>
+    </a>
+
+    <button
+      class="menu-toggle mt-1 w-full flex items-center justify-between px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors"
+      type="button"
+      data-target="systemSetupMenu"
+      aria-expanded="false"
+    >
+      <div class="flex items-center gap-3">
+        <span class="material-symbols-outlined text-xl">settings</span>
+        <span class="text-sm">System Setup</span>
+      </div>
+      <span class="material-symbols-outlined text-sm menu-arrow">expand_more</span>
+    </button>
+
+    <div id="systemSetupMenu" class="hidden ml-5 mt-1 space-y-1 border-l border-slate-200 dark:border-slate-700 pl-4">
+      <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="coursemanagement.html">
+        <span class="material-symbols-outlined text-lg">account_tree</span>
+        <span>Academic Structure</span>
+      </a>
+
+      <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="employeesetup.html">
+        <span class="material-symbols-outlined text-lg">business_center</span>
+        <span>Employee Structure</span>
+      </a>
+
+      <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="systemconfig.html">
+        <span class="material-symbols-outlined text-lg">tune</span>
+        <span>System Configuration</span>
+      </a>
+    </div>
+  </div>
+</nav>
 
         <div class="mt-auto space-y-3 pt-4">
           <a href="signin.html" class="flex items-center justify-center gap-2 w-full rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-sm font-semibold text-red-600 hover:bg-red-100 transition-colors dark:border-red-900/40 dark:bg-red-900/20 dark:text-red-400 dark:hover:bg-red-900/30">
