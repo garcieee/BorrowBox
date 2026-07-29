@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>BorrowBox Admin - Borrowing History</title>
+
+  <script src="js/theme-init.js"></script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#3211d4",
+            "background-light": "#f6f6f8",
+            "background-dark": "#131022",
+          },
+          fontFamily: {
+            display: ["Inter", "sans-serif"]
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px"
+          },
+        },
+      },
+    }
+  </script>
+
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased transition-colors duration-200">
+  <div class="relative flex min-h-screen w-full flex-col">
+    <header class="sticky top-0 z-40 flex h-16 w-full items-center justify-between border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md px-6">
+      <div class="flex items-center gap-4">
+        <div class="flex items-center gap-2 text-primary">
+          <span class="material-symbols-outlined text-3xl font-bold">package_2</span>
+          <h2 class="text-xl font-bold tracking-tight">BorrowBox</h2>
+        </div>
+        <div class="h-6 w-px bg-slate-200 dark:bg-slate-700 mx-2"></div>
+        <h1 class="text-sm font-semibold text-slate-600 dark:text-slate-400">Borrowing History</h1>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <div class="hidden md:flex relative group">
+          <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-primary transition-colors">search</span>
+          <input class="h-10 w-64 rounded-lg border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900 pl-10 pr-4 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" placeholder="Search records..." type="text" />
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button class="flex h-10 w-10 items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors relative" type="button">
+            <span class="material-symbols-outlined text-slate-600 dark:text-slate-300">notifications</span>
+            <span class="absolute top-2.5 right-2.5 flex h-2 w-2 rounded-full bg-red-500 border-2 border-white dark:border-background-dark"></span>
+          </button>
+
+          <button id="themeToggle" class="flex h-10 w-10 items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+            <span id="themeIcon" class="material-symbols-outlined text-slate-600 dark:text-slate-300">dark_mode</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-3 pl-2 border-l border-slate-200 dark:border-slate-800">
+          <div class="flex flex-col items-end text-xs">
+            <span class="font-bold">Dr. Sarah Miller</span>
+            <span class="text-slate-500">System Admin</span>
+          </div>
+          <div class="h-10 w-10 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center overflow-hidden">
+            <span class="material-symbols-outlined text-primary">person</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="flex flex-1 overflow-hidden">
+      <!-- Sidebar -->
+      <aside class="hidden lg:flex w-72 flex-col border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark p-4 overflow-y-auto">
+        <nav class="space-y-1">
+          <p class="px-3 text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2">General</p>
+
+          <a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors" href="admindashboard.html">
+            <span class="material-symbols-outlined text-xl">grid_view</span>
+            <span class="text-sm">Dashboard</span>
+          </a>
+
+          <div class="pt-4 pb-2">
+            <p class="px-3 text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2">Management</p>
+
+            <!-- User Management -->
+            <button
+              class="menu-toggle w-full flex items-center justify-between px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors"
+              type="button"
+              data-target="userManagementMenu"
+              aria-expanded="false"
+            >
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-xl">group</span>
+                <span class="text-sm">User Management</span>
+              </div>
+              <span class="material-symbols-outlined text-sm menu-arrow">expand_more</span>
+            </button>
+
+            <div id="userManagementMenu" class="hidden ml-5 mt-1 space-y-1 border-l border-slate-200 dark:border-slate-700 pl-4">
+              <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="students.html">
+                <span class="material-symbols-outlined text-lg">school</span>
+                <span>Students</span>
+              </a>
+              <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="employees.html">
+                <span class="material-symbols-outlined text-lg">badge</span>
+                <span>Employees</span>
+              </a>
+            </div>
+
+            <!-- Inventory -->
+            <button
+              class="menu-toggle mt-1 w-full flex items-center justify-between px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors"
+              type="button"
+              data-target="inventoryMenu"
+              aria-expanded="false"
+            >
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-xl">inventory_2</span>
+                <span class="text-sm">Inventory</span>
+              </div>
+              <span class="material-symbols-outlined text-sm menu-arrow">expand_more</span>
+            </button>
+
+            <div id="inventoryMenu" class="hidden ml-5 mt-1 space-y-1 border-l border-slate-200 dark:border-slate-700 pl-4">
+              <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="itemmasterfile.html">
+                <span class="material-symbols-outlined text-lg">inventory</span>
+                <span>Item Masterfile</span>
+              </a>
+              <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="itemmanagement.html">
+                <span class="material-symbols-outlined text-lg">edit_note</span>
+                <span>Item Management</span>
+              </a>
+              <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="incomingitems.html">
+                <span class="material-symbols-outlined text-lg">south_west</span>
+                <span>Incoming</span>
+              </a>
+              <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="outgoingitems.html">
+                <span class="material-symbols-outlined text-lg">north_east</span>
+                <span>Outgoing</span>
+              </a>
+              <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="stockreport.html">
+                <span class="material-symbols-outlined text-lg">assessment</span>
+                <span>Stock Report</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="pt-4 pb-2">
+            <p class="px-3 text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2">Operations</p>
+
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors" href="borrowingrequests.html">
+              <span class="material-symbols-outlined text-xl">handshake</span>
+              <span class="text-sm">Borrowing Requests</span>
+              <span class="ml-auto bg-primary/10 text-primary text-[10px] px-2 py-0.5 rounded-full font-bold">12</span>
+            </a>
+
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors" href="returns.html">
+              <span class="material-symbols-outlined text-xl">assignment_return</span>
+              <span class="text-sm">Returns</span>
+            </a>
+
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary text-white font-medium" href="borrowinghistory.html">
+              <span class="material-symbols-outlined text-xl">history</span>
+              <span class="text-sm">Borrowing History</span>
+            </a>
+
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-red-500 transition-colors" href="overdueitems.html">
+              <span class="material-symbols-outlined text-xl">error_outline</span>
+              <span class="text-sm font-medium">Overdue Items</span>
+              <span class="ml-auto bg-red-100 text-red-600 text-[10px] px-2 py-0.5 rounded-full font-bold">3</span>
+            </a>
+          </div>
+
+          <div class="pt-4 pb-2">
+            <p class="px-3 text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2">Systems</p>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors" href="reports.html">
+              <span class="material-symbols-outlined text-xl">analytics</span>
+              <span class="text-sm">Reports</span>
+            </a>
+
+            <button
+              class="menu-toggle mt-1 w-full flex items-center justify-between px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors"
+              type="button"
+              data-target="systemSettingsMenu"
+              aria-expanded="false"
+            >
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-xl">settings</span>
+                <span class="text-sm">System Settings</span>
+              </div>
+              <span class="material-symbols-outlined text-sm menu-arrow">expand_more</span>
+            </button>
+
+            <div id="systemSettingsMenu" class="hidden ml-5 mt-1 space-y-1 border-l border-slate-200 dark:border-slate-700 pl-4">
+              <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="rolemanagement.html">
+                <span class="material-symbols-outlined text-lg">admin_panel_settings</span>
+                <span>Role Management</span>
+              </a>
+              <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="auditlogs.html">
+                <span class="material-symbols-outlined text-lg">receipt_long</span>
+                <span>Audit Logs</span>
+              </a>
+              <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="coursemanagement.html">
+                <span class="material-symbols-outlined text-lg">school</span>
+                <span>Academic Structure</span>
+              </a>
+              <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="employeesetup.html">
+                <span class="material-symbols-outlined text-lg">badge</span>
+                <span>Employee Structure</span>
+              </a>
+              <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="systemconfig.html">
+                <span class="material-symbols-outlined text-lg">tune</span>
+                <span>System Configuration</span>
+              </a>
+            </div>
+          </div>
+        </nav>
+
+        <div class="mt-auto space-y-3 pt-4">
+          <a href="signin.html" class="flex items-center justify-center gap-2 w-full rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-sm font-semibold text-red-600 hover:bg-red-100 transition-colors dark:border-red-900/40 dark:bg-red-900/20 dark:text-red-400 dark:hover:bg-red-900/30">
+            <span class="material-symbols-outlined text-lg">logout</span>
+            <span>Sign Out</span>
+          </a>
+
+          <div class="p-4 bg-primary/5 rounded-xl border border-primary/10">
+            <p class="text-xs font-semibold text-primary mb-1">Academic Year 25/26</p>
+            <p class="text-[10px] text-slate-500 leading-tight">Server status: Operational<br />Last backup: 2h ago</p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="flex-1 overflow-y-auto p-6 md:p-8 space-y-6">
+        <div>
+          <h2 class="text-2xl font-black tracking-tight">Borrowing History</h2>
+          <p class="text-slate-500 text-sm mt-1">Complete transaction history and audit trail.</p>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="material-symbols-outlined text-primary bg-primary/10 p-2 rounded-lg">receipt_long</span>
+              <span class="text-xs text-green-500 font-bold">+12%</span>
+            </div>
+            <p class="text-sm text-slate-500">Total Transactions</p>
+            <p class="text-2xl font-bold">1,284</p>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="material-symbols-outlined text-emerald-500 bg-emerald-500/10 p-2 rounded-lg">check_circle</span>
+              <span class="text-xs text-slate-400 font-bold">96.5%</span>
+            </div>
+            <p class="text-sm text-slate-500">Completed Returns</p>
+            <p class="text-2xl font-bold">1,240</p>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="material-symbols-outlined text-red-500 bg-red-500/10 p-2 rounded-lg">broken_image</span>
+            </div>
+            <p class="text-sm text-slate-500">Damaged Cases</p>
+            <p class="text-2xl font-bold">12</p>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="material-symbols-outlined text-slate-400 bg-slate-100 dark:bg-slate-800 p-2 rounded-lg">search_off</span>
+            </div>
+            <p class="text-sm text-slate-500">Lost Cases</p>
+            <p class="text-2xl font-bold">4</p>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="flex flex-wrap gap-2">
+            <select class="px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 focus:ring-2 focus:ring-primary/30 focus:border-primary outline-none">
+              <option>All Users</option>
+              <option>Student</option>
+              <option>Faculty</option>
+              <option>Employee</option>
+            </select>
+
+            <select class="px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 focus:ring-2 focus:ring-primary/30 focus:border-primary outline-none">
+              <option>All</option>
+              <option>Completed</option>
+              <option>Returned Late</option>
+              <option>Damaged</option>
+              <option>Lost</option>
+            </select>
+
+            <button class="flex items-center gap-2 px-3 py-2 text-primary bg-primary/10 rounded-lg text-sm font-medium hover:bg-primary/20">
+              <span class="material-symbols-outlined text-lg">restart_alt</span>
+              <span>Reset</span>
+            </button>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button class="flex items-center gap-2 px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">
+              <span class="material-symbols-outlined text-lg">download</span>
+              <span>Export CSV</span>
+            </button>
+
+            <button class="flex items-center gap-2 px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">
+              <span class="material-symbols-outlined text-lg">print</span>
+              <span>Print Report</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- History Table -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-sm">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800">
+                  <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500">Transaction No.</th>
+                  <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500">Borrower</th>
+                  <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500">Item(s)</th>
+                  <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500">Date Log</th>
+                  <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500">Final Status</th>
+                  <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500">Admin</th>
+                  <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                <!-- Row 1 -->
+                <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition-colors">
+                  <td class="px-6 py-4">
+                    <p class="font-bold text-primary text-sm">TX-88294</p>
+                  </td>
+                  <td class="px-6 py-4">
+                    <div class="flex items-center gap-3">
+                      <div class="size-8 rounded-full bg-primary/10 text-primary flex items-center justify-center text-xs font-bold">JD</div>
+                      <div>
+                        <p class="font-semibold text-sm">Johnathan Doe</p>
+                        <p class="text-[10px] text-slate-500">S-2023-44</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-6 py-4">
+                    <p class="text-sm font-medium">MacBook Pro M2</p>
+                  </td>
+                  <td class="px-6 py-4">
+                    <p class="text-xs text-slate-500">Oct 12 &rarr; Oct 19</p>
+                  </td>
+                  <td class="px-6 py-4">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400">Completed</span>
+                  </td>
+                  <td class="px-6 py-4">
+                    <p class="text-sm">Admin User</p>
+                  </td>
+                  <td class="px-6 py-4 text-right">
+                    <div class="flex justify-end gap-2">
+                      <button class="p-2 text-slate-400 hover:text-primary transition-colors" title="View">
+                        <span class="material-symbols-outlined text-lg">visibility</span>
+                      </button>
+                      <button class="p-2 text-slate-400 hover:text-slate-600 transition-colors" title="Print">
+                        <span class="material-symbols-outlined text-lg">print</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 2 -->
+                <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition-colors">
+                  <td class="px-6 py-4">
+                    <p class="font-bold text-primary text-sm">TX-88291</p>
+                  </td>
+                  <td class="px-6 py-4">
+                    <div class="flex items-center gap-3">
+                      <div class="size-8 rounded-full bg-primary/10 text-primary flex items-center justify-center text-xs font-bold">MC</div>
+                      <div>
+                        <p class="font-semibold text-sm">Maria Chen</p>
+                        <p class="text-[10px] text-slate-500">F-2021-09</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-6 py-4">
+                    <p class="text-sm font-medium">Sony Alpha a7 IV Kit</p>
+                  </td>
+                  <td class="px-6 py-4">
+                    <p class="text-xs text-slate-500">Oct 8 &rarr; Oct 18</p>
+                  </td>
+                  <td class="px-6 py-4">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400">Returned Late</span>
+                  </td>
+                  <td class="px-6 py-4">
+                    <p class="text-sm">Admin User</p>
+                  </td>
+                  <td class="px-6 py-4 text-right">
+                    <div class="flex justify-end gap-2">
+                      <button class="p-2 text-slate-400 hover:text-primary transition-colors" title="View">
+                        <span class="material-symbols-outlined text-lg">visibility</span>
+                      </button>
+                      <button class="p-2 text-slate-400 hover:text-slate-600 transition-colors" title="Print">
+                        <span class="material-symbols-outlined text-lg">print</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 3 -->
+                <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition-colors">
+                  <td class="px-6 py-4">
+                    <p class="font-bold text-primary text-sm">TX-88285</p>
+                  </td>
+                  <td class="px-6 py-4">
+                    <div class="flex items-center gap-3">
+                      <div class="size-8 rounded-full bg-primary/10 text-primary flex items-center justify-center text-xs font-bold">RS</div>
+                      <div>
+                        <p class="font-semibold text-sm">Robert Smith</p>
+                        <p class="text-[10px] text-slate-500">S-2023-12</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-6 py-4">
+                    <p class="text-sm font-medium">iPad Pro 12.9 + Pencil</p>
+                  </td>
+                  <td class="px-6 py-4">
+                    <p class="text-xs text-slate-500">Oct 5 &rarr; Oct 12</p>
+                  </td>
+                  <td class="px-6 py-4">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400">Damaged</span>
+                  </td>
+                  <td class="px-6 py-4">
+                    <p class="text-sm">Admin User</p>
+                  </td>
+                  <td class="px-6 py-4 text-right">
+                    <div class="flex justify-end gap-2">
+                      <button class="p-2 text-slate-400 hover:text-primary transition-colors" title="View">
+                        <span class="material-symbols-outlined text-lg">visibility</span>
+                      </button>
+                      <button class="p-2 text-slate-400 hover:text-slate-600 transition-colors" title="Print">
+                        <span class="material-symbols-outlined text-lg">print</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 4 -->
+                <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition-colors">
+                  <td class="px-6 py-4">
+                    <p class="font-bold text-primary text-sm">TX-88270</p>
+                  </td>
+                  <td class="px-6 py-4">
+                    <div class="flex items-center gap-3">
+                      <div class="size-8 rounded-full bg-primary/10 text-primary flex items-center justify-center text-xs font-bold">KB</div>
+                      <div>
+                        <p class="font-semibold text-sm">Kevin Baker</p>
+                        <p class="text-[10px] text-slate-500">S-2022-99</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-6 py-4">
+                    <p class="text-sm font-medium">Bose QC45</p>
+                  </td>
+                  <td class="px-6 py-4">
+                    <p class="text-xs text-slate-500">Sep 28 &rarr; Oct 5</p>
+                  </td>
+                  <td class="px-6 py-4">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-300">Lost</span>
+                  </td>
+                  <td class="px-6 py-4">
+                    <p class="text-sm">Admin User</p>
+                  </td>
+                  <td class="px-6 py-4 text-right">
+                    <div class="flex justify-end gap-2">
+                      <button class="p-2 text-slate-400 hover:text-primary transition-colors" title="View">
+                        <span class="material-symbols-outlined text-lg">visibility</span>
+                      </button>
+                      <button class="p-2 text-slate-400 hover:text-slate-600 transition-colors" title="Print">
+                        <span class="material-symbols-outlined text-lg">print</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="px-6 py-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/30 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-sm text-slate-500">
+              Showing <span class="font-semibold">1 to 4</span> of <span class="font-semibold">1,284</span> entries
+            </p>
+
+            <div class="flex items-center gap-2">
+              <button class="p-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-400 opacity-50 cursor-not-allowed" disabled>
+                <span class="material-symbols-outlined">chevron_left</span>
+              </button>
+              <button class="px-4 py-2 bg-primary text-white rounded-lg text-sm font-bold shadow-sm">1</button>
+              <button class="px-4 py-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">2</button>
+              <button class="px-4 py-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">3</button>
+              <span class="text-slate-400 text-sm">...</span>
+              <button class="px-4 py-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">321</button>
+              <button class="p-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">
+                <span class="material-symbols-outlined">chevron_right</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/admindashboard.js"></script>
+</body>
+</html>
